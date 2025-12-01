@@ -1,39 +1,41 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+/* ... keep all your existing CSS ... */
 
-:root{
-  --primary-red: #CC0000;
-  --dark-grey: #1a1a1a;
+/* --- NEW 3D & ANIMATION STYLES --- */
+
+/* The container for the 3D Tilt effect in Hero */
+.hero-3d-container {
+  perspective: 1000px; /* Creates the 3D depth field */
+  transform-style: preserve-3d;
 }
 
-body { 
-  font-family: 'Inter', sans-serif; 
-  scroll-behavior: smooth;
+.hero-3d-card {
+  transition: transform 0.1s ease-out; /* Smooth follow delay */
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { bg: #f1f1f1; }
-::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
-
-/* Glassmorphism Navbar */
-.glass-nav {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+/* Floating Animation Keyframes */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
 }
 
-.glass-nav.scrolled {
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+/* Apply floating to the hero image container by default */
+.animate-float {
+  animation: floatY 6s ease-in-out infinite;
 }
 
-/* Nav Link Hover Effect */
-.nav-link::after {
-  content: '';
+/* Make sure the canvas stays behind everything */
+#bgCanvas {
   position: absolute;
-  width: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.6; /* Increased opacity for the 3D effect */
+  pointer-events: none;
+}
   height: 2px;
   bottom: -4px;
   left: 0;
